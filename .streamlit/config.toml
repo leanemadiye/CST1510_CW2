@@ -1,0 +1,8 @@
+
+[theme]
+base = "dark"  #Makes the app use dark mode.
+primaryColor = "#E78BB8"   #Sets the main pink accent colour.
+backgroundColor = "#17131C"  #Sets the main page background.
+secondaryBackgroundColor = "#302332"  #Sets the sidebar and other secondary areas.
+textColor = "#F7D8E8"
+font = "sans-serif"
