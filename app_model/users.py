@@ -20,14 +20,46 @@ def is_valid_hash(password, hashed):
 
 #---SQL: create, read, update, delete...
 
-def add_user(conn, username, password_hash, role="user", email=None):
-    """INSERT one user. Raises sqlite3.IntegrityError if the username is taken."""
+
+def add_user(
+    conn,
+    username,
+    password_hash,
+    role="user",
+    email=None,
+    gender=None,
+    date_of_birth=None,
+    phone_number=None
+):
+    """INSERT one user into the database."""
     cur = conn.cursor()
+
     cur.execute(
-        "INSERT INTO users (username, password_hash, role, email) VALUES (?, ?, ?, ?)",
-        (username, password_hash, role, email),
+        """
+        INSERT INTO users (
+            username,
+            password_hash,
+            role,
+            email,
+            gender,
+            date_of_birth,
+            phone_number
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            username,
+            password_hash,
+            role,
+            email,
+            gender,
+            date_of_birth,
+            phone_number
+        ),
     )
+
     conn.commit()
+
 
 
 def get_user(conn, username):
@@ -61,10 +93,21 @@ def delete_user(conn, username):
     conn.commit()
 
 
-def register_user(conn, username, password, email=None):
+
+def register_user(
+    conn,
+    username,
+    password,
+    email=None,
+    gender=None,
+    date_of_birth=None,
+    phone_number=None
+):
     """Add a new user. Returns (True or False, a message)."""
+
     username = username.strip()
     email = email.strip().lower() if email else None
+    phone_number = phone_number.strip() if phone_number else None
 
     if username == "":
         return False, "Username cannot be empty."
@@ -78,18 +121,25 @@ def register_user(conn, username, password, email=None):
     if len(password) < 8:
         return False, "Password must be at least 8 characters."
 
+    if not date_of_birth:
+        return False, "Date of birth is required."
+
     try:
         add_user(
             conn,
             username,
             generate_hash(password),
-            email=email
+            email=email,
+            gender=gender,
+            date_of_birth=date_of_birth,
+            phone_number=phone_number
         )
     except sqlite3.IntegrityError:
         return False, "That username or email is already registered."
 
     return True, "Registered. You can log in now."
 
+      
 
 def login_user(conn, username, password):
     """Check a username or email and password."""
