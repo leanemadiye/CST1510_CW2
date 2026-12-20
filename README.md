@@ -7,7 +7,9 @@
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-[Live App](https://your-app.streamlit.app) · [Demo Video](https://link-to-video) · [Report a Bug](https://github.com/leanemadiye/CST1510_CW2.git)
+[Live App](https://your-app.streamlit.app) · [Demo Video]#failed to paste link for the video(Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/leanemadiye/CST1510_CW2.git
+ + 9fa77c9...cb466b0 main -> main (forced update) · [Report a Bug](https://github.com/leanemadiye/CST1510_CW2.git)
 
 <img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
 
