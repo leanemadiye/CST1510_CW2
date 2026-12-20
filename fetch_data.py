@@ -44,7 +44,7 @@ def make_table(data, records_key):
 def tidy_data(df):
     """Rename, keep and clean the columns."""
     df = df.rename(columns=RENAME)
-    # Extra cleaning for your own data can go here (the earthquake example in Step 5 shows two lines).
+    # Extra cleaning for your own data can go here (s).
     df = df[KEEP]
     df = df.dropna(subset=MUST_HAVE)
     return df

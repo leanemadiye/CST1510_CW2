@@ -86,21 +86,3 @@ if question:
 if st.session_state["chat"] and st.button("Clear chat"):
     st.session_state["chat"] = []
     st.rerun()
-# ```
-
-# Restart Streamlit (`Ctrl + C`, then `streamlit run main.py`), log in, and open **Ask AI**. Ask three questions about your data,
-# including one that follows on from the previous answer.
-
-# <details><summary>Example questions</summary>
-
-# The AI sees a summary: the number of rows, the column names, the count, mean, minimum and maximum of each number column,
-# the rows per category, and the first five rows. So it can answer questions like:
-
-# - How many rows are there for each category?
-# - What is the highest and the lowest value of a number column?
-# - What does one of the column names seem to mean?
-
-# A follow-up such as "and the lowest?" works because the page sends the earlier messages too.
-# It cannot see rows beyond the first five, so a question about one specific row gets an answer saying the summary does not contain it.
-# That is the system prompt working: it should not invent facts.
-# </details>

@@ -1,6 +1,3 @@
-# Step 6: Fill the database
-
-#**Build.** Create load_data.py in the CST1510_CW2 folder (not inside app_model):
 
 """
 load_data.py - Week 10: fill the database. Safe to run again.
