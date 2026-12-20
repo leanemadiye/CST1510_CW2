@@ -49,21 +49,3 @@ st.download_button(
     mime="text/csv"
 )
 conn.close()
-# ```
-
-# Save, go to the browser, press `R` (or *Rerun*), log in, and open **Data** in the left menu. Try the search box and the sort options.
-
-# **Exercise.** Add one more widget: for example a `st.slider` that keeps only the rows where a number column is above a value you choose.
-# <details><summary>One possible answer</summary>
-
-# Add this after the search block and before the sort block, and change `"mag"` to one of your own number columns:
-
-# ```python
-# low, high = float(df["mag"].min()), float(df["mag"].max())
-# chosen = st.slider("mag range", low, high, (low, high))
-# df = df[df["mag"].between(*chosen)]
-# ```
-# </details>
-
-# > That is the core done. If you have time, carry on. If not, stop here and commit.
-
