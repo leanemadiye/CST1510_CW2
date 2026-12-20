@@ -1,6 +1,4 @@
 
-
-
 """
 db.py - Week 10: how the rest of the project connects to the database.
 """
@@ -18,18 +16,22 @@ def connect_database(path=DB_PATH):
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
 
-    cur = conn.cursor()
-    cur.execute(
-        "SELECT name FROM sqlite_master "
-        "WHERE type='table' AND name='records'"
-    )
-    records_table_exists = cur.fetchone() is not None
+    csv_file = DATA_FOLDER / "raw.csv"
 
-    if not records_table_exists:
-        csv_file = DATA_FOLDER / "raw.csv"
+    if csv_file.exists():
+        from app_model.records import count_records, load_csv
 
-        if csv_file.exists():
-            from app_model.records import load_csv
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT name FROM sqlite_master "
+            "WHERE type='table' AND name='records'"
+        )
+        records_table_exists = cur.fetchone() is not None
+
+        if not records_table_exists or count_records(conn) == 0:
             load_csv(conn, csv_file)
 
     return conn
+
+
+
